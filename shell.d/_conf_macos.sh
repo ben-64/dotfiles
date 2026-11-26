@@ -13,5 +13,6 @@ notify() {
 # Move last screenshot in current folder with $1 name
 function sc() {
   last=$(/bin/ls -t ~/Desktop/ | head -n 1)
-  mv ~/Desktop/"$last" $1
+  [ $# -eq 1 ] && dest=$1 || dest="."
+  mv ~/Desktop/"$last" $dest
 }
